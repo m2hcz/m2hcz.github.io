@@ -247,6 +247,93 @@ button{font:inherit}
 
 .outro{margin-top:clamp(90px,16vh,180px)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:26px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));font-family:var(--mono);font-size:12px;color:var(--low);border-top:1px solid var(--rule);margin-top:40px}
+
+/* Design Refinements — Monochrome Editorial & Terminal Polish */
+:root{
+  --mid:#9a9a9a;
+  --low:#666666;
+  --rule:#1f1f1f;
+  --rule-hi:#343434;
+  --panel:#060606;
+  --hover:#0b0b0b;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 0);
+  background-size:28px 28px;
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
+}
+main,footer{position:relative;z-index:1}
+.nav{
+  background:linear-gradient(to bottom,rgba(0,0,0,.92) 0%,rgba(0,0,0,.68) 72%,rgba(0,0,0,0) 100%);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,transparent 35%,rgba(0,0,0,.78) 100%),
+             linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 18%,transparent 42%);
+}
+.hero-ov{z-index:2}
+.cl{letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.cl::after{background:linear-gradient(90deg,var(--low),transparent);width:clamp(48px,9vw,140px)}
+.facts>div{transition:background-color .25s ease}
+.facts>div:hover{background:linear-gradient(to bottom,var(--hover),transparent)}
+.who>div{padding-top:14px;border-top:1px solid var(--rule)}
+.cve{
+  padding-left:14px;
+  padding-right:14px;
+  margin-left:-14px;
+  margin-right:-14px;
+  transition:background-color .25s ease,border-color .25s ease;
+}
+.cve:hover{background:var(--hover);border-bottom-color:var(--rule-hi)}
+.cve .refs a::after{content:" \2197";font-size:10px;opacity:.6;transition:opacity .2s}
+.cve .refs a:hover::after{opacity:1}
+.dom{
+  padding-left:12px;
+  padding-right:12px;
+  margin-left:-12px;
+  margin-right:-12px;
+  transition:background-color .25s ease,border-color .25s ease;
+}
+.dom:hover{background:var(--hover);border-bottom-color:var(--rule-hi)}
+.stats>div{transition:background-color .25s ease}
+.stats>div:hover{background:linear-gradient(to bottom,var(--hover),transparent)}
+.ctrl{transition:border-color .25s ease}
+.ctrl:hover{border-bottom-color:var(--rule-hi)}
+.step{background:var(--panel);transition:background-color .25s ease,border-color .25s ease}
+.step:hover{background:var(--hover)}
+.repo{
+  padding:22px 14px;
+  margin:0 -14px;
+  transition:background-color .22s ease,border-color .22s ease;
+}
+.repo:hover{background:var(--hover);border-top-color:var(--rule-hi)}
+.repo .rn b::after{content:" \2197";font-size:.62em;font-weight:400;color:var(--low);transition:color .2s}
+.repo:hover .rn b::after{color:var(--hi)}
+.stack{border-color:var(--rule-hi);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.prac-card{
+  padding:28px 26px;
+  border:1px solid var(--rule);
+  background:var(--panel);
+  transition:border-color .25s ease,background-color .25s ease;
+}
+.prac-card:hover{border-color:var(--rule-hi);background:var(--hover)}
+.tags span{background:#030303;border-color:#262626;transition:border-color .2s,color .2s}
+.tags span:hover{border-color:var(--mid);color:var(--hi)}
+.brief{border-color:var(--rule-hi);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.mail{transition:background-color .2s ease,color .2s ease,padding .2s ease}
+.mail:hover,.mail:focus-visible{padding-left:10px;padding-right:10px}
+
 </style>
 </head>
 <body>
@@ -374,7 +461,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;p
     <div class="acks">
       <div>
         <div class="cl" style="margin-bottom:18px"><span data-i18n="r.ack">disclosures &amp; ecosystems researched</span></div>
-        <div class="names">GitHub &middot; Google / Gemini CLI &middot; NASA VDP &middot; xAI / X &middot; Tesla &middot; Discord &middot; Automattic &middot; USP &middot; Gov.br &middot; Roblox</div>
+        <div class="names">GitHub &middot; Google / Gemini CLI &middot; NASA VDP &middot; xAI / X &middot; Tesla &middot; Discord &middot; Automattic &middot; USP &middot; Gov.br</div>
       </div>
       <p class="note" data-i18n="r.note">Names identify the vulnerability disclosure program, product or affected ecosystem involved in independent security reports. They do not imply employment, endorsement or commercial partnership.</p>
     </div>
@@ -589,7 +676,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;p
         <dt data-i18n="k.eng">security engineering &amp; appsec</dt>
         <dd>Semgrep, CodeQL, custom AST/lint rules, OAuth/OIDC hardening, descriptor-safe I/O, container &amp; CI runner isolation, secret scanning</dd>
         <dt data-i18n="k.lang">languages</dt>
-        <dd>Python, Go, Rust, TypeScript, JavaScript, C, C#, Bash, SQL, Lua / Luau</dd>
+        <dd>Python, Go, Rust, TypeScript, JavaScript, C, C#, Bash, SQL</dd>
         <dt data-i18n="k.infra">infrastructure &amp; targets</dt>
         <dd>Linux internals, Docker, Kubernetes, Terraform, Cloudflare, GitHub Actions, Nginx, PostgreSQL, Redis</dd>
       </dl>
